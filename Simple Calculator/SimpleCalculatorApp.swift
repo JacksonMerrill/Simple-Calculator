@@ -17,6 +17,7 @@ private struct CalculatorView: View {
     @State private var pendingOperation: String?
     @State private var startsNewNumber = true
     @State private var expression = ""
+    @State private var isDarkMode = false
 
     private let rows: [[String]] = [
         ["AC", "±", "%", "÷"],
@@ -29,6 +30,21 @@ private struct CalculatorView: View {
 
     var body: some View {
         VStack(spacing: 18) {
+            HStack {
+                Spacer()
+                Button {
+                    isDarkMode.toggle()
+                } label: {
+                    Image(systemName: isDarkMode ? "sun.max.fill" : "moon.fill")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(.primary)
+                        .frame(width: 44, height: 44)
+                        .background(Color(uiColor: .secondarySystemBackground), in: Circle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(isDarkMode ? "Switch to light mode" : "Switch to dark mode")
+            }
+
             Spacer(minLength: 24)
 
             VStack(alignment: .trailing, spacing: 12) {
@@ -72,6 +88,7 @@ private struct CalculatorView: View {
         .padding(20)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color(uiColor: .systemBackground))
+        .preferredColorScheme(isDarkMode ? .dark : .light)
     }
 
     private func tap(_ key: String) {
@@ -162,7 +179,7 @@ private struct CalculatorView: View {
     }
 
     private func foreground(for key: String) -> Color {
-        if ["÷", "×", "−", "+", "^", "="].contains(key) { return .black }
+        if ["÷", "×", "−", "+", "^", "="].contains(key) { return .white }
         if ["AC", "±", "%", "1/x", "⌫"].contains(key) { return .primary }
         return .primary
     }
